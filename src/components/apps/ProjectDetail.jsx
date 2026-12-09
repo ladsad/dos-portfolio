@@ -2,6 +2,8 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 
 const ProjectDetail = ({ project }) => {
+    const isGitHubRepo = Boolean(project.link && /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(project.link));
+
     // Simple ASCII art generator for title
     const getAsciiTitle = (text) => {
         // This is a placeholder. In a real app, we might use a library or a pre-generated map.
@@ -37,19 +39,30 @@ const ProjectDetail = ({ project }) => {
                                 <span className="label">CATEGORY:</span>
                                 <span className="value">{project.category}</span>
                             </div>
-                            <div className="info-row">
-                                <span className="label">ACCESS:</span>
-                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="value link">
-                                    [GITHUB REPO]
-                                </a>
-                            </div>
                             {project.link && (
+                                <div className="info-row">
+                                    <span className="label">ACCESS:</span>
+                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="value link">
+                                        {isGitHubRepo ? '[GITHUB REPO]' : '[EXTERNAL LINK]'}
+                                    </a>
+                                </div>
+                            )}
+                            {project.liveLink && (
+                                <div className="info-row">
+                                    <span className="label">LIVE:</span>
+                                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="value link">
+                                        [LIVE DEMO]
+                                    </a>
+                                </div>
+                            )}
+                            {isGitHubRepo && (
                                 <div className="info-row" style={{ marginTop: '6px' }}>
                                     <button
                                         className="retro-btn-sm"
                                         style={{ fontSize: '0.75rem', width: '100%' }}
                                         onClick={(e) => {
-                                            navigator.clipboard.writeText(`git clone ${project.link}.git`);
+                                            const cleanUrl = project.link.replace(/\/+$/, '');
+                                            navigator.clipboard.writeText(`git clone ${cleanUrl}.git`);
                                             const origText = e.target.innerText;
                                             e.target.innerText = 'COPIED TO CLIPBOARD!';
                                             setTimeout(() => { e.target.innerText = origText; }, 2000);
@@ -82,9 +95,10 @@ const ProjectDetail = ({ project }) => {
                         <div className="panel-content markdown-body">
                             <ReactMarkdown
                                 components={{
-                                    a: ({ node, ...props }) => (
-                                        <a {...props} target="_blank" rel="noopener noreferrer" />
-                                    )
+                                    a: ({ node, ...props }) => {
+                                        void node;
+                                        return <a {...props} target="_blank" rel="noopener noreferrer" />;
+                                    }
                                 }}
                             >
                                 {project.content || "No detailed content available."}

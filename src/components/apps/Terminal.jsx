@@ -8,7 +8,59 @@ const COMMANDS = [
 ];
 
 const PROJECT_ALIASES = {
-    // New projects
+    // New flagship projects
+    'bolo': 'Bolo Hisaab (बोलो हिसाब)',
+    'bolohisaab': 'Bolo Hisaab (बोलो हिसाब)',
+    'bolo-hisaab': 'Bolo Hisaab (बोलो हिसाब)',
+    'bolo hisaab': 'Bolo Hisaab (बोलो हिसाब)',
+    'hisaab': 'Bolo Hisaab (बोलो हिसाब)',
+    'syncdocs': 'SyncDocs',
+    'sync-docs': 'SyncDocs',
+    'sync docs': 'SyncDocs',
+    'omnisync': 'OmniSync',
+    'omni-sync': 'OmniSync',
+    'omni sync': 'OmniSync',
+    'streamflow': 'StreamFlow',
+    'stream-flow': 'StreamFlow',
+    'stream flow': 'StreamFlow',
+    'depthwise': 'Depthwise',
+    'depth-wise': 'Depthwise',
+    'depth wise': 'Depthwise',
+    'microstructure': 'Depthwise',
+    'op06': 'OP-06: Triage the Inbox',
+    'op-06': 'OP-06: Triage the Inbox',
+    'op 06': 'OP-06: Triage the Inbox',
+    'triage': 'OP-06: Triage the Inbox',
+    'triage the inbox': 'OP-06: Triage the Inbox',
+    'deployment': 'OP-06: Triage the Inbox',
+    'ghost': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'ghost data': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'ghost-data': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'deletion audit': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'orchestrate oct': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'orchestrate-oct': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'october': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'oct26': 'HackerRank Orchestrate: Ghost Data Deletion-Audit Agent',
+    'affordability': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'financial agent': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'buy or wait': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'orchestrate sep': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'orchestrate-sep': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'september': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'sep26': 'HackerRank Orchestrate: AI Financial Affordability Agent',
+    'shannon': 'Shannon (agy Headless Backend)',
+    'shannon-agy': 'Shannon (agy Headless Backend)',
+    'shannon agy': 'Shannon (agy Headless Backend)',
+    'agy': 'Shannon (agy Headless Backend)',
+    'finmae': 'Fin-MAE: Financial Masked Autoencoder',
+    'fin-mae': 'Fin-MAE: Financial Masked Autoencoder',
+    'fin mae': 'Fin-MAE: Financial Masked Autoencoder',
+    'turndetector': 'Turn Detector: Hinglish Voice AI',
+    'turn-detector': 'Turn Detector: Hinglish Voice AI',
+    'turn detector': 'Turn Detector: Hinglish Voice AI',
+    'hinglish': 'Turn Detector: Hinglish Voice AI',
+
+    // Existing flagship projects
     'riskshield': 'RiskShield',
     'risk-shield': 'RiskShield',
     'risk shield': 'RiskShield',
@@ -170,13 +222,13 @@ const Terminal = ({ onOpenProject, onOpenApp, onSetTheme }) => {
                     content: `
       .----------------.     shaurya@salad-os-98
      | .--------------. |    -------------------
-     | |  /\\_/\\       | |    OS: Salad OS 98 (Build 2026.2)
+     | |  /\\_/\\       | |    OS: Salad OS 98 (Build 2026.4)
      | | ( o.o )  AI  | |    Host: VIT Chennai / New Delhi
      | |  > ^ <       | |    Uptime: 199 epochs, 42 minutes
      | '----------------' |  Shell: DOS Command Interpreter
       '----------------'     Memory: 640 KB Base / 32 MB XMS
                              Architecture: Distributed ML & Full-Stack
-                             Flagship: RiskShield, Kestrel, Pitwall, Confoundr
+                             Flagship: Bolo Hisaab, FinFlow, Kestrel, RiskShield, SyncDocs, Pitwall
                              GitHub: https://github.com/ladsad
                              LinkedIn: https://linkedin.com/in/shaurya-kumar-22262b236`
                 });
@@ -230,7 +282,7 @@ EMAIL:    ${portfolioData.header.email}
 
 LINKS:
   LinkedIn: ${portfolioData.header.linkedin}
-  GitHub:   ${portfolioData.header.github}`
+  GitHub:   ${portfolioData.header.github}${portfolioData.header.leetcode ? `\n  LeetCode: ${portfolioData.header.leetcode}` : ''}`
                 });
                 break;
 

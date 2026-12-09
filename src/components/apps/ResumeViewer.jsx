@@ -29,6 +29,7 @@ const ResumeViewer = () => {
                         <span>✉️ <a href={`mailto:${header.email}`}>{header.email}</a></span>
                         <span>💼 <a href={header.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
                         <span>🐙 <a href={header.github} target="_blank" rel="noopener noreferrer">GitHub</a></span>
+                        {header.leetcode && <span>💻 <a href={header.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></span>}
                     </div>
                 </header>
                 <hr className="resume-divider" />
@@ -77,7 +78,13 @@ const ResumeViewer = () => {
                     {projects.map((proj, index) => (
                         <div key={index} className="resume-item">
                             <div className="item-header">
-                                <h3><a href={proj.link} target="_blank" rel="noopener noreferrer">{proj.name}</a></h3>
+                                <h3>
+                                    {proj.link ? (
+                                        <a href={proj.link} target="_blank" rel="noopener noreferrer">{proj.name}</a>
+                                    ) : (
+                                        proj.name
+                                    )}
+                                </h3>
                                 <span className="type">{proj.type}</span>
                             </div>
                             <ul className="item-details">
